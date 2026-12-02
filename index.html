@@ -379,9 +379,9 @@ input.codeIn{font:800 40px Kanit,sans-serif;letter-spacing:.3em;text-align:cente
 {
 /* ===== ตั้งค่า ===== */
 const CFG={
- GAS_URL:'https://script.google.com/a/macros/nongtong.ac.th/s/AKfycby0dZ0xN7B7MSOHK1KeEoofez_4VY7s738xShmuXBqq78kA9XEwppjk99amfsCBZRt2/exec',          // ถ้าวางเกมไว้นอก Apps Script (เช่น GitHub Pages) ให้ใส่ URL เว็บแอป Apps Script ที่ลงท้ายด้วย /exec
+ GAS_URL:'https://script.google.com/a/macros/nongtong.ac.th/s/AKfycbxzH_C-onc8GjE5TrclEV-_8c920xNHJThnSsP_guWqonphCrpBx2wztMqMZRBaNesI/exec',          // ถ้าวางเกมไว้นอก Apps Script (เช่น GitHub Pages) ให้ใส่ URL เว็บแอป Apps Script ที่ลงท้ายด้วย /exec
  ORG:'',              // ชื่อหน่วยงาน/เขต แสดงบนหน้าแรก เช่น 'สพป.สุรินทร์ เขต 2'
- TOTAL_SCHOOLS:290,   // จำนวนโรงเรียนในเขต ใช้คำนวณสัดส่วนการเข้าร่วม
+ TOTAL_SCHOOLS:0,     // จำนวนโรงเรียนทั้งหมด (ใส่ถ้าต้องการแสดงสัดส่วน เช่น 290) · 0 = เปิดให้ทุกที่เล่น แสดงแค่จำนวน
  CREDIT:'Chulalak Butsyatrat',   // ชื่อผู้สร้างเกม แสดงบนหน้าแรก หน้าวิธีเล่น และเกียรติบัตร
  CREDIT_ORG:'Nongtong Suravittayakom School',
  QPR:10,              // จำนวนข้อต่อรอบ
@@ -1190,10 +1190,10 @@ $('bStRe').onclick=openStats;
 const pct=x=>Math.round((x||0)*100)+'%';
 function bars(list,val,lab,max){if(!list.length)return'<p class="mut">ยังไม่มีข้อมูล</p>';const m=max||Math.max(...list.map(val),1);return '<div class="bars">'+list.map(x=>`<div><span class="nm">${esc(lab(x))}</span><span class="m"><i style="width:${clamp(val(x)/m*100,0,100)}%"></i></span><span class="n">${esc(x._t)}</span></div>`).join('')+'</div>';}
 function drawStats(){const s=SUM&&SUM[stL];if(!s){$('stBody').innerHTML='<p class="mut">ยังไม่มีข้อมูล</p>';return;}
- const tot=schools.length||CFG.TOTAL_SCHOOLS;const dmax=Math.max(1,...s.days.map(d=>d.n));
+ const tot=schools.length||CFG.TOTAL_SCHOOLS||0;const dmax=Math.max(1,...s.days.map(d=>d.n));
  $('stBody').innerHTML=`<div class="tiles">
  <div class="tile"><b>${s.plays.toLocaleString()}</b><span>ครั้งที่เล่นทั้งหมด</span></div>
- <div class="tile"><b>${s.schools}<small style="font-size:.5em">/${tot}</small></b><span>โรงเรียนที่เข้าร่วม (${pct(s.schools/tot)})</span></div>
+ <div class="tile"><b>${s.schools.toLocaleString()}${tot?`<small style="font-size:.5em">/${tot}</small>`:''}</b><span>โรงเรียนที่เข้าร่วม${tot?` (${pct(s.schools/tot)})`:''}</span></div>
  <div class="tile"><b>${s.today.toLocaleString()}</b><span>ครั้งที่เล่นวันนี้</span></div>
  <div class="tile"><b>${pct(s.acc)}</b><span>ตอบถูกเฉลี่ย</span></div>
  <div class="tile"><b>${(s.avgKmh||0).toFixed(1)}</b><span>ความเร็วเฉลี่ย (กม./ชม.)</span></div></div>
